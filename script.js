@@ -1,9 +1,8 @@
 // Future Green — Interactive site logic (vanilla JS, works directly via file://)
 /*
  * DEV-ONLY TODO CHECKLIST — Remaining placeholders to confirm/replace before launch:
- * - Outlet addresses (Dhakuria & Ruby in CONFIG.OUTLETS)
  * - Opening hours (Dhakuria & Ruby in CONFIG.OUTLETS)
- * - Google Maps links (Dhakuria & Ruby in CONFIG.OUTLETS)
+ * - Confirm with owner whether second outlet is named Ruby or Anandapur/Nazirabad
  * - WhatsApp number (CONFIG.WHATSAPP_NUMBER — verify before launch)
  * - Official logo file (header, footer, favicon in index.html)
  * - Product photos (replace inline SVG placeholders in models.js)
@@ -24,29 +23,32 @@ const CONFIG = {
     facebook: "https://www.facebook.com/futuregreen24/"
   },
 
-  // TODO: Replace placeholder outlet addresses, opening hours, and Google Maps links
+  // TODO: confirm with owner whether second outlet is named Ruby or Anandapur/Nazirabad
+  // TODO: Replace "Confirm at showroom" opening hours once confirmed
   OUTLETS: [
     {
       id: "dhakuria",
       name: "Dhakuria Outlet",
       area: "South Kolkata",
-      address: "Confirm at showroom",
+      address: "8, Maharaja Tagore Rd, Dhakuria, Kolkata, West Bengal 700031",
+      landmark: "Near Dhakuria Kalibari",
       hours: "Confirm at showroom",
       phoneDisplay: "+91 79807 58113",
       phoneHref: "tel:+917980758113",
-      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Dhakuria+Kolkata"
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=8+Maharaja+Tagore+Rd+Dhakuria+Kolkata+700031"
     },
     {
       id: "ruby",
-      name: "Ruby Outlet",
-      area: "East Kolkata · Ruby / Nazirabad",
-      address: "Confirm at showroom",
+      name: "Anandapur / Nazirabad Outlet",
+      area: "Near Ruby · EM Bypass",
+      address: "Anandapur Rd, Nazirabad, Kolkata, West Bengal 700150",
+      landmark: "Off EM Bypass, Ruby–Anandapur stretch",
       hours: "Confirm at showroom",
       phoneDisplay: "+91 79807 58113",
       phoneHref: "tel:+917980758113",
       altPhoneDisplay: "+91 86177 14791",
       altPhoneHref: "tel:+918617714791",
-      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Ruby+Crossing+Kolkata"
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Future+Green+Anandapur+Rd+Nazirabad+Kolkata+700150"
     }
   ],
 
@@ -730,6 +732,13 @@ function renderOutlets() {
     addrP.appendChild(createEl("strong", "", "Address: "));
     addrP.appendChild(document.createTextNode(outlet.address));
     details.appendChild(addrP);
+
+    if (outlet.landmark) {
+      const landmarkP = createEl("p", "");
+      landmarkP.appendChild(createEl("strong", "", "Landmark: "));
+      landmarkP.appendChild(document.createTextNode(outlet.landmark));
+      details.appendChild(landmarkP);
+    }
 
     const hoursP = createEl("p", "");
     hoursP.appendChild(createEl("strong", "", "Hours: "));
