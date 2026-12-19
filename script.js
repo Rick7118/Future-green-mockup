@@ -4,10 +4,7 @@
  * - Outlet addresses (Dhakuria & Ruby in CONFIG.OUTLETS)
  * - Opening hours (Dhakuria & Ruby in CONFIG.OUTLETS)
  * - Google Maps links (Dhakuria & Ruby in CONFIG.OUTLETS)
- * - Instagram & YouTube URLs (CONFIG.SOCIAL)
  * - WhatsApp number (CONFIG.WHATSAPP_NUMBER — verify before launch)
- * - og:url (in index.html)
- * - og:image (in index.html — currently blank)
  * - Official logo file (header, footer, favicon in index.html)
  * - Product photos (replace inline SVG placeholders in models.js)
  * - chargeHours (in models.js — currently null, displays "Confirm at showroom")
@@ -22,10 +19,9 @@ const CONFIG = {
   WHATSAPP_NUMBER: "917980758113",
   DEFAULT_WA_MESSAGE: "Hi, I want to book a test ride with Future Green in Kolkata.",
 
-  // TODO: Replace with real Instagram and YouTube profile URLs
   SOCIAL: {
-    instagram: "https://instagram.com/futuregreen_placeholder",
-    youtube: "https://youtube.com/@futuregreen_placeholder"
+    instagram: "https://www.instagram.com/futuregreenkolkata/",
+    facebook: "https://www.facebook.com/futuregreen24/"
   },
 
   // TODO: Replace placeholder outlet addresses, opening hours, and Google Maps links
@@ -123,14 +119,14 @@ function initStaticLinks() {
   const footerWa = document.getElementById("footer-whatsapp");
   const fabWa = document.getElementById("fab-whatsapp");
   const footerIg = document.getElementById("footer-instagram");
-  const footerYt = document.getElementById("footer-youtube");
+  const footerFb = document.getElementById("footer-facebook");
   const footerYear = document.getElementById("footer-year");
 
   if (heroWa) heroWa.href = defaultWa;
   if (footerWa) footerWa.href = defaultWa;
   if (fabWa) fabWa.href = defaultWa;
   if (footerIg) footerIg.href = CONFIG.SOCIAL.instagram;
-  if (footerYt) footerYt.href = CONFIG.SOCIAL.youtube;
+  if (footerFb) footerFb.href = CONFIG.SOCIAL.facebook;
   if (footerYear) footerYear.textContent = String(new Date().getFullYear());
 
   const models = getModelsList();
